@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy New Year 2027, Mahu 🎀 • From Tasu</title>
+  <style>
+    /* ============================================================
+       1. BASE RESET & SOFT-PINK COQUETTE THEME
+       Zero external CDNs, fonts, or libraries.
+       ============================================================ */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg-top: #fff5f8;
+      --bg-mid: #fde4ec;
+      --bg-bot: #f8cad8;
+      --card-bg: #fff9fb;
+      --card-edge: #f3c4d4;
+      --ink: #4a2334;
+      --ink-soft: #7d4960;
+      --rose: #e15b8c;
+      --rose-deep: #be3b6c;
+      --blush: #ffd6e4;
+      --gold: #d49b4b;
+      --shadow: 0 18px 45px rgba(152, 54, 96, 0.16);
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      overflow-x: hidden;
+    }
+
+    /* Floating ambient hearts & sparkles */
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% { opacity: 0.75; }
+      85% { opacity: 0.65; }
+      100% {
+        transform: translateY(-112vh) translateX(26px) rotate(18deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: 18px 16px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    /* Top Progress Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(243, 196, 212, 0.85);
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 6px 20px rgba(190, 59, 108, 0.08);
+    }
+
+    .brand-pill {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #ecc2d2;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: var(--rose);
+    }
+
+    .page-counter {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1.5px solid var(--card-edge);
+      border-radius: 28px;
+      padding: 24px 20px 26px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card::before {
+      content: "🎀";
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      font-size: 22px;
+      opacity: 0.85;
+    }
+
+    .page {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      animation: pageIn 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      background: var(--blush);
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid #f5bfd2;
+    }
+
+    h1 {
+      font-size: clamp(26px, 6.5vw, 33px);
+      line-height: 1.15;
+      color: var(--rose-deep);
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    h2 {
+      font-size: clamp(21px, 5.5vw, 26px);
+      line-height: 1.2;
+      color: var(--rose-deep);
+      font-weight: 800;
+    }
+
+    .lead {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    /* Hero Envelope / Badge */
+    .hero-box {
+      background: linear-gradient(145deg, #fff0f5, #ffe0eb);
+      border: 1.5px dashed #eb9eb9;
+      border-radius: 22px;
+      padding: 22px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-emoji {
+      font-size: 46px;
+      line-height: 1;
+      animation: gentleBounce 2.6s ease-in-out infinite;
+    }
+
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      background: #ffffff;
+      border: 1px solid #f2c2d3;
+      color: var(--rose-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Photo Gallery (Page 2) */
+    .gallery-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .photo-card {
+      background: #ffffff;
+      border: 1.5px solid #f3c6d6;
+      border-radius: 20px;
+      padding: 10px;
+      box-shadow: 0 8px 20px rgba(190, 59, 108, 0.07);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #ffe8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 18px;
+      text-align: center;
+      color: var(--rose-deep);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .photo-frame.broken img {
+      display: none;
+    }
+
+    .photo-frame.broken .photo-fallback {
+      display: flex;
+    }
+
+    .photo-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 0 2px;
+    }
+
+    .caption-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.4;
+      flex: 1;
+    }
+
+    .slot-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--rose-deep);
+      background: var(--blush);
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Love Letter (Page 3) */
+    .letter-paper {
+      background: #ffffff;
+      border: 1.5px solid #f4c8d8;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: inset 0 0 0 4px #fff6f9;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 15px;
+      line-height: 1.72;
+      color: var(--ink);
+    }
+
+    .letter-sign {
+      margin-top: 4px;
+      font-weight: 800;
+      color: var(--rose-deep);
+      text-align: right;
+    }
+
+    /* Wishes / Promises (Page 4) */
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border: 1.5px solid #f3c6d6;
+      border-radius: 18px;
+      padding: 14px;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .wish-item:active {
+      transform: scale(0.985);
+    }
+
+    .wish-item.checked {
+      background: #fff0f6;
+      border-color: var(--rose);
+    }
+
+    .wish-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 2px solid var(--rose);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      background: transparent;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .wish-item.checked .wish-check {
+      background: var(--rose);
+    }
+
+    .wish-copy strong {
+      display: block;
+      font-size: 14.5px;
+      color: var(--rose-deep);
+      margin-bottom: 2px;
+    }
+
+    .wish-copy span {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    /* Finale (Page 5) */
+    .finale-box {
+      background: linear-gradient(155deg, #ffe7f0, #fff7fa);
+      border: 1.5px solid #f0b6ca;
+      border-radius: 22px;
+      padding: 24px 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .big-heart-btn {
+      margin-top: 4px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 26px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgba(190, 59, 108, 0.3);
+      cursor: pointer;
+      transition: transform 0.16s ease;
+    }
+
+    .big-heart-btn:active {
+      transform: scale(0.96);
+    }
+
+    .love-meter {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--rose-deep);
+      min-height: 20px;
+    }
+
+    /* Bottom Navigation */
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 18px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--rose-deep);
+      border: 1.5px solid #efb9cc;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+      color: #ffffff;
+      box-shadow: 0 10px 22px rgba(190, 59, 108, 0.26);
+    }
+
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Confetti burst */
+    .burst {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      overflow: hidden;
+    }
+
+    .burst-piece {
+      position: absolute;
+      top: 55%;
+      font-size: 22px;
+      animation: burstFly 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes burstFly {
+      0% {
+        transform: translate(0, 0) scale(0.5) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.25) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-layer" id="ambientLayer" aria-hidden="true"></div>
+  <div class="burst" id="burstLayer" aria-hidden="true"></div>
+
+  <main class="app-shell">
+    <header class="top-bar">
+      <span class="brand-pill">2027 • For Mahu 🎀</span>
+      <div class="dots" id="dots">
+        <button class="dot active" data-page="0" aria-label="Page 1"></button>
+        <button class="dot" data-page="1" aria-label="Page 2"></button>
+        <button class="dot" data-page="2" aria-label="Page 3"></button>
+        <button class="dot" data-page="3" aria-label="Page 4"></button>
+        <button class="dot" data-page="4" aria-label="Page 5"></button>
+      </div>
+      <span class="page-counter" id="pageCounter">1 / 5</span>
+    </header>
+
+    <section class="card">
+      <!-- PAGE 1: Welcome -->
+      <article class="page active" data-page="0">
+        <span class="eyebrow">✨ New Year Surprise</span>
+        <h1>Happy New Year 2027, Mahu 🎀</h1>
+        <p class="lead">
+          A little 5-page pocket card made by Tasu—soft pink, cozy, and saved just for you.
+        </p>
+        <div class="hero-box">
+          <div class="hero-emoji">💌</div>
+          <h2>Tap Next to Open</h2>
+          <p class="lead" style="font-size: 14px;">
+            Three little memories, a letter from my heart, and wishes for our year ahead.
+          </p>
+          <div class="chip-row">
+            <span class="chip">🌸 Coquette Edition</span>
+            <span class="chip">💗 Tasu → Mahu</span>
+            <span class="chip">🌙 2027</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- PAGE 2: 3 Photo Slots -->
+      <article class="page" data-page="1">
+        <span class="eyebrow">📸 Our Little Gallery</span>
+        <h2>Moments That Stay</h2>
+        <p class="lead">
+          Three frames I keep coming back to whenever I want to smile.
+        </p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </article>
+
+      <!-- PAGE 3: Love Letter -->
+      <article class="page" data-page="2">
+        <span class="eyebrow">🖋️ A Letter For You</span>
+        <h2>To My Favorite Person</h2>
+        <div class="letter-paper">
+          <p>Hey Mahu,</p>
+          <p>
+            Walking into 2027 feels lighter just knowing you're in my corner. Even on ordinary days,
+            your texts, your voice, and the way you exist in my world turn everything softer.
+          </p>
+          <p>
+            May this year bring you calm mornings, loud laughs, answered duas, and zero heavy
+            nights. Whatever comes next, I'm rooting for you—always.
+          </p>
+          <p class="letter-sign">Forever yours,<br />Tasu 🎀</p>
+        </div>
+      </article>
+
+      <!-- PAGE 4: 2027 Wishes -->
+      <article class="page" data-page="3">
+        <span class="eyebrow">🌷 2027 Checklist</span>
+        <h2>Wishes &amp; Promises</h2>
+        <p class="lead">Tap each wish to seal it for 2027.</p>
+        <div class="wish-list" id="wishList">
+          <div class="wish-item" data-wish="0">
+            <div class="wish-check">✓</div>
+            <div class="wish-copy">
+              <strong>More late-night talks</strong>
+              <span>Zero rushing, just stories, teasing, and comfort.</span>
+            </div>
+          </div>
+          <div class="wish-item" data-wish="1">
+            <div class="wish-check">✓</div>
+            <div class="wish-copy">
+              <strong>Peace &amp; answered duas</strong>
+              <span>Good health, steady days, and gentle wins all year.</span>
+            </div>
+          </div>
+          <div class="wish-item" data-wish="2">
+            <div class="wish-check">✓</div>
+            <div class="wish-copy">
+              <strong>Staying side by side</strong>
+              <span>InshaAllah, every season of 2027 with you.</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- PAGE 5: Finale -->
+      <article class="page" data-page="4">
+        <span class="eyebrow">🎆 Finale</span>
+        <h2>Here's to 2027, Mahu</h2>
+        <div class="finale-box">
+          <div class="hero-emoji">🥂</div>
+          <p class="lead">
+            Thank you for being my favorite plot twist. Send a little extra love into the sky:
+          </p>
+          <button class="big-heart-btn" id="sendLoveBtn" type="button">
+            Send New Year Hugs 💗
+          </button>
+          <div class="love-meter" id="loveMeter">Tap to burst hearts ✨</div>
+        </div>
+      </article>
+    </section>
+
+    <nav class="nav-bar">
+      <button class="btn btn-secondary" id="prevBtn" type="button" disabled>← Back</button>
+      <button class="btn btn-primary" id="nextBtn" type="button">Next →</button>
+    </nav>
+  </main>
+
+  <script>
+    (function () {
+      var DEFAULT_PHOTOS = [
+        {
+          img: './Screenshot_20261228-141757_1.jpg',
+          caption: 'Every time I look at this, my day gets better 🎀'
+        },
+        {
+          img: './Screenshot_20270101-162837_1.jpg',
+          caption: 'Even through texts, you make me smile the most 💗'
+        },
+        {
+          img: './3d351805-7ba9-4029-9920-84002e40a003_1.jpeg',
+          caption: 'A little moment I saved just for us, my pookie ✨'
+        }
+      ];
+
+      var STORAGE_KEY = 'mahu_ny_2027_tasu_v1';
+      var currentPage = 0;
+      var totalPages = 5;
+      var hugCount = 0;
+
+      // Clear any stale localStorage photo override so DEFAULT_PHOTOS always wins
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            delete parsed.photos;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          }
+        }
+      } catch (e) {}
+
+      function renderGallery() {
+        var grid = document.getElementById('galleryGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+
+        DEFAULT_PHOTOS.forEach(function (item, idx) {
+          var card = document.createElement('div');
+          card.className = 'photo-card';
+
+          var frame = document.createElement('div');
+          frame.className = 'photo-frame';
+
+          var img = document.createElement('img');
+          img.src = item.img;
+          img.alt = 'Memory ' + (idx + 1);
+          img.loading = 'lazy';
+          img.onerror = function () {
+            frame.classList.add('broken');
+          };
+
+          var fallback = document.createElement('div');
+          fallback.className = 'photo-fallback';
+          fallback.innerHTML = '<span>🌸</span><span>Image unavailable: ' + item.img + '</span>';
+
+          frame.appendChild(img);
+          frame.appendChild(fallback);
+
+          var meta = document.createElement('div');
+          meta.className = 'photo-meta';
+
+          var cap = document.createElement('div');
+          cap.className = 'caption-text';
+          cap.textContent = item.caption;
+
+          var badge = document.createElement('span');
+          badge.className = 'slot-badge';
+          badge.textContent = 'Slot ' + (idx + 1);
+
+          meta.appendChild(cap);
+          meta.appendChild(badge);
+
+          card.appendChild(frame);
+          card.appendChild(meta);
+          grid.appendChild(card);
+        });
+      }
+
+      function setPage(index) {
+        if (index < 0 || index >= totalPages) return;
+        currentPage = index;
+
+        var pages = document.querySelectorAll('.page');
+        pages.forEach(function (p, i) {
+          p.classList.toggle('active', i === currentPage);
+        });
+
+        var dots = document.querySelectorAll('.dot');
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === currentPage);
+        });
+
+        document.getElementById('pageCounter').textContent = (currentPage + 1) + ' / ' + totalPages;
+        document.getElementById('prevBtn').disabled = currentPage === 0;
+
+        var nextBtn = document.getElementById('nextBtn');
+        if (currentPage === totalPages - 1) {
+          nextBtn.textContent = 'Replay ↺';
+        } else {
+          nextBtn.textContent = 'Next →';
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function spawnBurst() {
+        var layer = document.getElementById('burstLayer');
+        var emojis = ['💗', '🎀', '✨', '🌸', '🌙', '💖'];
+        for (var i = 0; i < 22; i++) {
+          var el = document.createElement('span');
+          el.className = 'burst-piece';
+          el.textContent = emojis[i % emojis.length];
+          var angle = (Math.PI * 2 * i) / 22 + (Math.random() - 0.5) * 0.4;
+          var dist = 90 + Math.random() * 150;
+          el.style.left = (20 + Math.random() * 60) + '%';
+          el.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+          el.style.setProperty('--dy', (Math.sin(angle) * dist - 90) + 'px');
+          el.style.setProperty('--rot', (Math.random() * 140 - 70) + 'deg');
+          layer.appendChild(el);
+          setTimeout(function (node) {
+            if (node && node.parentNode) node.parentNode.removeChild(node);
+          }, 1200, el);
+        }
+      }
+
+      function initAmbient() {
+        var layer = document.getElementById('ambientLayer');
+        var glyphs = ['💗', '🎀', '✨', '🌸'];
+        for (var i = 0; i < 12; i++) {
+          var item = document.createElement('span');
+          item.className = 'float-item';
+          item.textContent = glyphs[i % glyphs.length];
+          item.style.left = (Math.random() * 94) + '%';
+          item.style.fontSize = (14 + Math.random() * 12) + 'px';
+          item.style.animationDuration = (9 + Math.random() * 9) + 's';
+          item.style.animationDelay = (-Math.random() * 12) + 's';
+          layer.appendChild(item);
+        }
+      }
+
+      document.getElementById('prevBtn').addEventListener('click', function () {
+        setPage(currentPage - 1);
+      });
+
+      document.getElementById('nextBtn').addEventListener('click', function () {
+        if (currentPage === totalPages - 1) {
+          setPage(0);
+        } else {
+          setPage(currentPage + 1);
+        }
+      });
+
+      document.querySelectorAll('.dot').forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          setPage(parseInt(dot.getAttribute('data-page'), 10));
+        });
+      });
+
+      document.querySelectorAll('.wish-item').forEach(function (item) {
+        item.addEventListener('click', function () {
+          item.classList.toggle('checked');
+          spawnBurst();
+        });
+      });
+
+      document.getElementById('sendLoveBtn').addEventListener('click', function () {
+        hugCount += 1;
+        spawnBurst();
+        document.getElementById('loveMeter').textContent =
+          'Sent ' + hugCount + (hugCount === 1 ? ' hug' : ' hugs') + ' to Mahu 🎀';
+      });
+
+      renderGallery();
+      initAmbient();
+    })();
+  </script>
+</body>
+</html>
